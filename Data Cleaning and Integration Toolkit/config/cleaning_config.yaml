@@ -1,0 +1,124 @@
+# Data Cleaning Configuration
+# This file defines the cleaning pipeline for outbreak datasets
+
+# Missing value handling
+missing_values:
+  # Strategy: 'drop', 'fill', 'interpolate', 'predict'
+  strategy: fill
+
+  # Field-specific strategies
+  fields:
+    age:
+      strategy: fill
+      fill_value: median
+
+    severity:
+      strategy: fill
+      fill_value: mode
+
+    location_name:
+      strategy: fill
+      fill_value: "Unknown"
+
+    latitude:
+      strategy: drop  # Drop records with missing coordinates
+
+    longitude:
+      strategy: drop
+
+# Duplicate handling
+duplicates:
+  # Columns to check for duplicates
+  subset: ['patient_id', 'timestamp']
+
+  # Keep: 'first', 'last', or 'drop_all'
+  keep: first
+
+# Data validation
+validation:
+  # Coordinate bounds (will drop records outside these bounds)
+  coordinate_bounds:
+    enabled: true
+    min_lat: -90
+    max_lat: 90
+    min_lon: -180
+    max_lon: 180
+
+  # Optional: Specific region bounds (e.g., for Sri Lanka)
+  # region_bounds:
+  #   min_lat: 5.9
+  #   max_lat: 9.9
+  #   min_lon: 79.5
+  #   max_lon: 82.0
+
+  # Age validation
+  age_range:
+    min: 0
+    max: 150
+
+  # Severity standardization
+  severity_mapping:
+    # Map variations to standard values
+    mild: Mild
+    low: Mild
+    minor: Mild
+    moderate: Moderate
+    medium: Moderate
+    severe: Severe
+    high: Severe
+    critical: Critical
+    very severe: Critical
+
+# Timestamp handling
+timestamps:
+  # Input formats to try parsing
+  input_formats:
+    - "%Y-%m-%d %H:%M:%S"
+    - "%Y-%m-%d %H:%M"
+    - "%Y-%m-%d"
+    - "%d/%m/%Y %H:%M:%S"
+    - "%d/%m/%Y"
+    - "%m/%d/%Y %H:%M:%S"
+    - "%m/%d/%Y"
+
+  # Output format (ISO 8601)
+  output_format: "%Y-%m-%d %H:%M:%S"
+
+  # Timezone handling
+  default_timezone: "UTC"
+
+# Text cleaning
+text_cleaning:
+  # Remove leading/trailing whitespace
+  strip_whitespace: true
+
+  # Standardize case for categorical fields
+  standardize_case:
+    severity: title  # Title case
+    disease: title
+    status: title
+
+# Outlier detection
+outliers:
+  enabled: true
+
+  # Methods: 'iqr', 'zscore', 'isolation_forest'
+  method: iqr
+
+  # Fields to check
+  fields:
+    - age
+
+  # Action: 'flag', 'remove', 'cap'
+  action: flag
+
+# Output settings
+output:
+  # Include data quality report
+  generate_report: true
+
+  # Export formats: 'csv', 'json', 'geojson', 'excel'
+  formats:
+    - csv
+    - json
+    - geojson

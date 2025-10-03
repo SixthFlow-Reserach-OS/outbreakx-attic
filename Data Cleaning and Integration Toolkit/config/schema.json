@@ -1,0 +1,68 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Outbreak Data Schema",
+  "description": "Standard schema for outbreak-related datasets compatible with OutbreakX platform",
+  "type": "object",
+  "properties": {
+    "patient_id": {
+      "type": "string",
+      "description": "Unique identifier for patient",
+      "pattern": "^[A-Za-z0-9_-]+$"
+    },
+    "timestamp": {
+      "type": "string",
+      "description": "Date and time of record (ISO 8601 format)",
+      "format": "date-time"
+    },
+    "age": {
+      "type": "integer",
+      "description": "Patient age in years",
+      "minimum": 0,
+      "maximum": 150
+    },
+    "severity": {
+      "type": "string",
+      "description": "Severity level of the case",
+      "enum": ["Mild", "Moderate", "Severe", "Critical"]
+    },
+    "latitude": {
+      "type": "number",
+      "description": "Latitude coordinate",
+      "minimum": -90,
+      "maximum": 90
+    },
+    "longitude": {
+      "type": "number",
+      "description": "Longitude coordinate",
+      "minimum": -180,
+      "maximum": 180
+    },
+    "disease": {
+      "type": "string",
+      "description": "Disease type (optional)",
+      "examples": ["Dengue", "COVID-19", "Malaria", "Cholera"]
+    },
+    "status": {
+      "type": "string",
+      "description": "Current patient status (optional)",
+      "enum": ["Active", "Recovered", "Deceased", "Hospitalized"]
+    },
+    "location_name": {
+      "type": "string",
+      "description": "Human-readable location name (optional)"
+    },
+    "lab_confirmed": {
+      "type": "boolean",
+      "description": "Whether case is laboratory confirmed (optional)"
+    },
+    "symptoms": {
+      "type": "array",
+      "description": "List of symptoms (optional)",
+      "items": {
+        "type": "string"
+      }
+    }
+  },
+  "required": ["patient_id", "timestamp", "latitude", "longitude"],
+  "additionalProperties": true
+}

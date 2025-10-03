@@ -1,0 +1,36 @@
+# Core data processing
+pandas
+numpy
+geopandas
+shapely
+
+# File format support
+openpyxl
+xlrd
+PyYAML
+
+# Data validation
+jsonschema
+python-dateutil
+
+# Fuzzy matching for data integration
+fuzzywuzzy
+python-Levenshtein
+
+# Visualization and reporting
+matplotlib
+seaborn
+reportlab
+
+# Command-line interface
+click
+colorama
+tqdm
+
+# Testing
+pytest
+pytest-cov
+
+# Optional: Database connectivity
+# psycopg2-binary
+# sqlalchemy
