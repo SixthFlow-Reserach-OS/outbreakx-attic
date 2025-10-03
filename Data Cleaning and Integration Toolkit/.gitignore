@@ -1,0 +1,58 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+*.cover
+.hypothesis/
+
+# Test outputs (generated during testing)
+examples/test_output/
+examples/output_*.csv
+examples/output_*.json
+examples/output_*.geojson
+examples/*_clean.csv
+examples/*_merged.csv
+
+# Generated reports
+reports/
+examples/reports/
+*.pdf
+*.png
+quality_*.json
+validation_*.json
+cleaning_*.txt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Temporary files
+*.tmp
+*.temp
+.ipynb_checkpoints/
+
+# Keep sample data and scripts
+!examples/sample_*.csv
+!examples/generate_sample_data.py
+!examples/usage_example.py
